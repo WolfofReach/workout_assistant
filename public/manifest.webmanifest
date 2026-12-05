@@ -1,0 +1,12 @@
+{
+  "name": "Stronger Fitness Journal",
+  "short_name": "Stronger",
+  "description": "A personal fitness journal for strength, running, mobility, and long-term progress.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f4ef",
+  "theme_color": "#f5f4ef",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

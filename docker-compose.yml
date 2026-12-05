@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: stronger
+      POSTGRES_PASSWORD: stronger_dev_password
+      POSTGRES_DB: stronger
+    ports:
+      - "5432:5432"
+    volumes:
+      - stronger-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stronger -d stronger"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgres://stronger:stronger_dev_password@db:5432/stronger
+      SESSION_SECRET: ${SESSION_SECRET:-local-dev-only-change-me-before-deploying}
+      NODE_ENV: development
+      PORT: 3000
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  stronger-postgres:
